@@ -7,7 +7,7 @@
   "description_en": "Find creators, follow outreach, triage creator emails, review team usage, credits and performance, and work with resources, campaigns and approvals on Scrumball.",
   "source": "scrumball",
   "type": "mcp",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "minWorkbuddyVersion": "4.24.0",
   "examples_zh": [
     "帮我在 TikTok 上找 20 个美国美妆博主，粉丝 5 万到 50 万",
@@ -22,5 +22,15 @@
     "Which creators in the Summer Launch campaign quoted a price?",
     "How is this promotion campaign going? Who is overdue to publish?",
     "What approvals are waiting for me today?"
-  ]
+  ],
+  "auth_mode": "server-side",
+  "server_auth": {
+    "auth_type": "mcp_oauth",
+    "data": {
+      "mcp_oauth": {
+        "server_url": "https://api.scrumball.ai/mcp/server",
+        "scopes": "kol:basic kol:spend team:read outreach:read tracking:read resource:read resource:write campaign:read approval:read userinfo"
+      }
+    }
+  }
 }

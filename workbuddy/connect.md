@@ -8,7 +8,7 @@ description: "Sign in to and troubleshoot the Scrumball connector (Scrumball 网
 
 # Scrumball connector in WorkBuddy
 
-In WorkBuddy, Scrumball is installed as a connector. The connector already contains the server configuration, so never add a Scrumball MCP server yourself and never ask the user for a token or API key. Signing in happens in the browser with the user's Scrumball account.
+In WorkBuddy, Scrumball is installed as a connector. The connector already contains the server configuration, so never add a Scrumball MCP server yourself and never ask the user for a token or API key. Signing in happens in the browser with the user's Scrumball account; WorkBuddy keeps and refreshes the sign-in on its side.
 
 ## 1. Check the tools
 
@@ -54,7 +54,7 @@ You cannot click for the user; tell them exactly where to go.
 | No Scrumball tools at all | Install or connect the Scrumball connector (section 1). |
 | 401 / unauthorized / sign-in expired | Reconnect / re-authorize the Scrumball connector and sign in again. |
 | 403 `insufficient_scope`, or a capability is missing (some Scrumball tools present, the needed ones absent) | That permission was unticked at sign-in, or the capability was released after the last sign-in. Reconnect / re-authorize the Scrumball connector and keep the permission ticked. If it is still missing, uninstall the Scrumball connector and install it again. |
-| `invalid_scope` on the sign-in page | Uninstall the Scrumball connector and install it again. |
+| `invalid_scope` on the sign-in page | Reconnect / re-authorize the Scrumball connector. If it persists, uninstall the Scrumball connector, install it again and connect. |
 | `access_denied` on the sign-in page | The account cannot authorize; use the company main account or a member account of the company. |
 | Tools look outdated after a Scrumball update | Reconnect the connector. |
 | Membership error on statistics tools | Usage statistics need an active membership; renew on the Scrumball website. |

@@ -20,7 +20,7 @@ python3 workbuddy/build.py      # 需要 workbuddy/icon.svg，或用 --icon 指�
 
 | 文件 | 作用 |
 |---|---|
-| `connector-meta.json` | 连接器名称、描述、示例；`version` 必须与 `package.json` 一致 |
+| `connector-meta.json` | 连接器名称、描述、示例与授权方式；`version` 必须与 `package.json` 一致。授权用 `auth_mode: server-side` + `server_auth.mcp_oauth`：WorkBuddy 云端按 `server_url`（与 MCP 地址一致）发现元数据、动态注册并托管 token，`client_id` / `redirect_uri` 由平台回写，不要手填 |
 | `mcp.json` | 连接器的 MCP 配置；地址必须与根目录 `.mcp.json` 一致 |
 | `skills.json` | 打包时给每个 skill 补的 WorkBuddy 字段（中英文介绍、展示名、author） |
 | `connect.md` | WorkBuddy 版 `scrumball-connect`，打包时替换 `skills/scrumball-connect` |
@@ -39,7 +39,7 @@ python3 workbuddy/build.py      # 需要 workbuddy/icon.svg，或用 --icon 指�
 
 在 WorkBuddy 4.24 或更高版本里，装一次本地打出来的连接器包，逐项确认：
 
-- [ ] 完整走通一次：连接 → 浏览器登录授权 → 跳回 WorkBuddy → 调一次 `get_quota_status` 能返回数据。回调地址是 `workbuddy://workbuddy/mcp/connector%3Ascrumball/oauth/callback`；被拒时会回退到 `127.0.0.1`，两种都要通。
+- [ ] 完整走通一次：连接 → 浏览器登录授权 → 跳回 WorkBuddy → 调一次 `get_quota_status` 能返回数据。授权由 WorkBuddy 云端完成（`auth_mode: server-side`），回调地址由平台生成、落在 `*.workbuddy.cn` 等域名下；服务端动态注册接受任意 https 回调，注册时的 `client_name` 为 `WorkBuddy Connector`。注意动态注册按来源 IP 每小时限 20 次，平台反复重试时可能撞上。
 - [ ] 卸载后重装，会重新注册客户端：`connect.md` 里遇到 `invalid_scope` 的处理办法就是「卸载重装」，这一条成立它才有用。
 - [ ] `connect.md`、`entry.md` 里写的「连接器市场」「重新连接 / 重新授权」，和客户端界面上的叫法一致。
 - [ ] zip 根目录要不要多一层 `scrumball/` 文件夹：问开放平台或者上传试一次。

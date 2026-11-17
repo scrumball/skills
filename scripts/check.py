@@ -12,7 +12,7 @@ errors = []
 # 1. MCP 地址：以 .mcp.json 为准；connect skill、两份 README（Claude.ai 用户要直接复制地址）、npm 迁移提示、
 #    WorkBuddy 连接器的 mcp.json 必须与之一致，其它文件不得再写地址
 url = json.loads((ROOT / '.mcp.json').read_text())['mcpServers']['scrumball']['url']
-URL_FILES = ('.mcp.json', 'skills/scrumball-connect/SKILL.md', 'README.md', 'README.zh.md', 'bin/migrate.js', 'workbuddy/mcp.json')
+URL_FILES = ('.mcp.json', 'skills/scrumball-connect/SKILL.md', 'README.md', 'README.zh.md', 'bin/migrate.js', 'workbuddy/mcp.json', 'workbuddy/connector-meta.json')
 for f in URL_FILES[1:]:
     body = (ROOT / f).read_text()
     if url not in body:
@@ -124,6 +124,16 @@ def ver(v):
     return tuple(int(x) for x in re.findall(r'\d+', v or '0'))
 if ver(meta.get('minWorkbuddyVersion')) < (4, 24, 0):
     errors.append('workbuddy/connector-meta.json 用了 examples_*，minWorkbuddyVersion 不能低于 4.24.0')
+# 云端授权（auth_mode=server-side + mcp_oauth）：WorkBuddy 云端按 server_url 发现元数据、动态注册并托管 token
+if meta.get('auth_mode') != 'server-side':
+    errors.append('workbuddy/connector-meta.json 的 auth_mode 应为 server-side（选 MCP OAuth 的端到端验证需要）')
+sa = meta.get('server_auth') or {}
+mo = (sa.get('data') or {}).get('mcp_oauth') or {}
+if sa.get('auth_type') != 'mcp_oauth' or mo.get('server_url') != url:
+    errors.append('workbuddy/connector-meta.json 的 server_auth 应为 mcp_oauth，且 server_url 与 .mcp.json 地址一致')
+for k in ('client_id', 'client_secret', 'redirect_uri'):
+    if k in mo:
+        errors.append(f'workbuddy/connector-meta.json 的 mcp_oauth.{k} 由 WorkBuddy 动态注册后回写，不要手填')
 skill_names = {p.parent.name for p in (ROOT / 'skills').glob('*/SKILL.md')}
 if set(wb_conf['skills']) != skill_names:
     errors.append(f'workbuddy/skills.json 的 skill 列表 {sorted(wb_conf["skills"])} 与 skills/ 目录 {sorted(skill_names)} 不一致')
