@@ -1,6 +1,6 @@
 ---
 name: scrumball-stats
-description: "Usage statistics, spending and credits on Scrumball, the influencer marketing platform (网红营销平台) — email unlocks, saved creators, outreach tasks, emails sent and replied, per member or for the whole company; rankings, trends over days / weeks / months, wallet spending and remaining credits. Use for \"how much did we do this week\", \"who sent the most outreach emails\", \"how much did we spend this month\", \"how many credits are left\", \"write a weekly report\". 例如「这周数据怎么样」「谁发的建联邮件最多」「这个月花了多少钱」「还剩多少额度」「帮我写个周报」。"
+description: "Usage statistics, spending and credits on Scrumball, the influencer marketing platform (网红营销平台) — email unlocks, saved creators, outreach tasks, emails sent and replied, per member or for the whole company; rankings, trends over days / weeks / months, wallet spending and remaining credits. Use for \"how much did we do this week\", \"who sent the most outreach emails\", \"how much did we spend this month\", \"how many credits are left\", \"write a weekly report\". 例如「这周数据怎么样」「谁发的建联邮件最多」「这个月花了多少钱」「还剩多少额度」「帮我写个周报」「这周解锁了多少网红邮箱」。Use for the team's own usage of influencer marketing (网红营销) work, even when Scrumball is not named."
 compatibility: Requires the Scrumball MCP server (see scrumball-connect).
 ---
 

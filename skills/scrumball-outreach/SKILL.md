@@ -1,6 +1,6 @@
 ---
 name: scrumball-outreach
-description: "Work with outreach on Scrumball, the influencer marketing platform (网红营销平台) — outreach tasks / campaigns (建联任务), the outreach dashboard (建联数据看板) and the inbox of email threads with creators (消息工单). Use for \"which creators replied\", \"what needs my reply today\", \"how is this campaign performing\", \"who quoted a price\", \"triage new messages\", \"conversations that went quiet\". 例如「今天有哪些回信要处理」「哪些网红报价了」「这个任务效果怎么样」「哪些会话很久没动静了」。Read-only: creating tasks, sending and replying happen on the Scrumball website."
+description: "Work with outreach on Scrumball, the influencer marketing platform (网红营销平台) — outreach tasks / campaigns (建联任务), the outreach dashboard (建联数据看板) and the inbox of email threads with creators (消息工单、网红回信、网红邮件), including which tasks have AI automation (AI 自动化) on. Use for \"which creators replied\", \"what needs my reply today\", \"how is this campaign performing\", \"who quoted a price\", \"triage new messages\", \"conversations that went quiet\". 例如「今天有哪些回信要处理」「哪些网红报价了」「这个任务效果怎么样」「哪些会话很久没动静了」「联系过的网红谁回了」「哪些任务开了 AI 自动化」。Use whenever the user asks about contacting, emailing or replies from 网红 / 达人 / 博主 / KOL / creators, even when Scrumball is not named. Read-only: creating tasks, sending and replying happen on the Scrumball website."
 compatibility: Requires the Scrumball MCP server (see scrumball-connect).
 ---
 
@@ -18,7 +18,7 @@ Data follows the account the user signed in with: the company main account sees 
 
 | Layer | Tools | Answers |
 |---|---|---|
-| Tasks | `outreach_task_list`, `outreach_task_get`, `outreach_task_get_step`, `outreach_task_contacts` | which campaigns exist, their email sequence and copy, who is in them and where each contact stands |
+| Tasks | `outreach_task_list`, `outreach_task_get`, `outreach_task_get_step`, `outreach_task_contacts` | which campaigns exist, their email sequence and copy, whether AI automation is on, who is in them and where each contact stands |
 | Dashboard | `outreach_dashboard_overview`, `outreach_dashboard_trend` | funnel (delivered → opened → replied → cooperated), rates, per-task results, daily trend |
 | Inbox | `outreach_inbox_summary`, `outreach_inbox_list`, `outreach_inbox_get`, `outreach_inbox_messages` | how many conversations sit in each folder, which ones, the latest quote, and what was actually written |
 
@@ -61,6 +61,14 @@ In `outreach_task_contacts`, `has_quote` is wider: the creator has a confirmed q
 3. Report the funnel and rates (all over delivered), compare tasks, and name the weak step: low opens → subject line; opens without replies → email copy; replies without cooperation → the offer. Quote the actual email copy from `outreach_task_get` / `outreach_task_get_step` when discussing why.
 4. For calendar-month comparisons ("this month vs last month"), use `activity_trend` from the `scrumball-stats` skill.
 
+### AI automation — "which tasks have AI turned on"
+
+Task rows (`outreach_task_list`, `outreach_task_get`) and conversations (`outreach_inbox_get`) carry `ai_automation`: `null` when it was never set up, otherwise `{enabled, goals}`. When enabled, after a creator replies the Scrumball assistant drafts a reply into the user's to-do list on Scrumball; the user confirms it before anything is sent. It never sends on its own.
+
+- `outreach_task_list` with `ai_automation=true` lists tasks with it on; `false` lists the rest, including tasks never set up.
+- `goals` are what the assistant tries to settle with each creator: `intent` (willingness to cooperate), `quote` (price), `format` (content format), `schedule` (timing), `negotiate` (bargaining on price).
+- Drafts, AI judgments, budgets and progress are not visible here. Do not guess them; turning AI automation on or off, changing goals and reviewing drafts happen on Scrumball (the task's `web_url`).
+
 ### Company-wide or per-member view
 
 - `outreach_dashboard_overview` without filters gives the picture for everything the account can see; add `operator_id` for one member.
@@ -77,4 +85,5 @@ In `outreach_task_contacts`, `has_quote` is wider: the creator has a confirmed q
 | Reply to a creator | open the conversation `web_url`; offer a draft in the chat |
 | Create a campaign | `create_task_url` from `outreach_task_list` |
 | Edit, pause or send an existing campaign | the task's `web_url` |
+| Turn AI automation on or off, change its goals, review AI drafts | the task's `web_url` and their to-do list on Scrumball |
 | Mark cooperated / refused, tag a conversation | the conversation page |

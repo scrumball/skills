@@ -1,6 +1,6 @@
 ---
 name: scrumball-influencer-marketing
-description: "Get started with Scrumball, the influencer marketing platform (网红营销平台): finding creators / 网红 / 达人 / KOL, outreach (建联), creator emails (回信), team usage (统计), performance tracking (成效追踪), resource library (资源管理), promotion campaigns (推广活动) and approvals (审批). Use only when the user wants Scrumball or influencer marketing help and no Scrumball tools are available yet; once the Scrumball connector is connected, its own skills take over. 例如「怎么用 Scrumball 找网红」。"
+description: "Get started with Scrumball, the influencer marketing platform (网红营销平台): finding creators / 网红 / 达人 / KOL, outreach (建联), creator emails (回信), team usage (统计), performance tracking (成效追踪), resource library (资源管理), promotion campaigns (推广活动) and approvals (审批). Use when the user wants Scrumball or influencer marketing help — any mention of 网红 / 达人 / 红人 / 博主 / KOL / KOC / influencers / creators counts — and no Scrumball tools are available yet; once the Scrumball connector is connected, its own skills take over. 例如「怎么用 Scrumball 找网红」「帮我找几个美国美妆网红」「网红营销怎么做」。"
 ---
 
 <!-- WorkBuddy 技能市场上架的入口 skill：负责被用户发现，并引导安装 Scrumball 连接器。

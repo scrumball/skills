@@ -1,6 +1,6 @@
 ---
 name: scrumball-campaigns
-description: "Review promotion campaigns and creator collaborations on Scrumball, the influencer marketing platform (网红营销平台) — activity progress, collaboration stages, budgets, recorded costs, payments, shipping, planned publication and next actions. Use for \"how is this campaign going\", \"which creators are overdue\", \"who is waiting for payment\", \"what should I follow up today\". 例如「这个活动进展怎么样」「哪些达人逾期没上线」「哪些合作还没打款」「帮我做活动复盘」。Read-only: creating or editing activities and advancing collaborations happen on the Scrumball website."
+description: "Review promotion campaigns and creator collaborations (推广活动、网红合作、达人合作、寄样、打款) on Scrumball, the influencer marketing platform (网红营销平台) — activity progress, collaboration stages, budgets, recorded costs, payments, shipping, planned publication and next actions. Use for \"how is this campaign going\", \"which creators are overdue\", \"who is waiting for payment\", \"what should I follow up today\". 例如「这个活动进展怎么样」「哪些达人逾期没上线」「哪些合作还没打款」「帮我做活动复盘」「合作的网红谁还没寄样」。Use whenever the user asks about cooperation with 网红 / 达人 / KOL / creators, even when Scrumball is not named. Read-only: creating or editing activities and advancing collaborations happen on the Scrumball website."
 compatibility: Requires the Scrumball MCP server (see scrumball-connect) and campaign:read permission.
 ---
 

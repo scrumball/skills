@@ -1,6 +1,6 @@
 ---
 name: scrumball-tracking
-description: "Analyze performance reports and post tracking on Scrumball, the influencer marketing platform (网红营销平台) — review tracked post results, views, engagement, costs and conversions; compare campaigns or periods; check whether creators published and which tracking tasks need attention. Use for \"how did this post do\", \"compare these campaigns\", \"did the creator publish\", \"why did tracking stop\". 例如「这条视频效果好吗」「这个月投放效果怎么样」「哪些达人还没发帖」「哪些追踪需要处理」。Read-only: creating, renewing and editing tracking happen on the Scrumball website."
+description: "Analyze performance reports and post tracking (成效追踪、贴文追踪、网红投放效果、ROI) on Scrumball, the influencer marketing platform (网红营销平台) — review tracked post results, views, engagement, costs and conversions; compare campaigns or periods; check whether creators published and which tracking tasks need attention. Use for \"how did this post do\", \"compare these campaigns\", \"did the creator publish\", \"why did tracking stop\". 例如「这条视频效果好吗」「这个月投放效果怎么样」「哪些达人还没发帖」「哪些追踪需要处理」「这批网红投放 ROI 怎么样」。Use whenever the user asks how 网红 / 达人 / KOL / creator posts or influencer campaigns performed, even when Scrumball is not named. Read-only: creating, renewing and editing tracking happen on the Scrumball website."
 compatibility: Requires the Scrumball MCP server (see scrumball-connect) and tracking:read permission.
 ---
 

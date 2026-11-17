@@ -1,6 +1,6 @@
 ---
 name: scrumball-resources
-description: "Work with the resource library / CRM on Scrumball, the influencer marketing platform (网红营销平台) — find saved creators, PR and Deal resources; check owners, contact history, quotes and block lists; add creators and update tags, remarks, status or custom fields when requested. Use for \"have we contacted these creators\", \"who owns this resource\", \"find unassigned creators\", \"add them to our resource library\". 例如「这些达人有人跟进了吗」「资源库里有哪些待回复的」「把这批达人入库并打标签」「给这个达人补充备注」。"
+description: "Work with the resource library / CRM (资源库、网红库、达人库、红人库) on Scrumball, the influencer marketing platform (网红营销平台) — find saved creators, PR and Deal resources; check owners, contact history, quotes and block lists; add creators and update tags, remarks, status or custom fields when requested. Use for \"have we contacted these creators\", \"who owns this resource\", \"find unassigned creators\", \"add them to our resource library\". 例如「这些达人有人跟进了吗」「资源库里有哪些待回复的」「把这批达人入库并打标签」「给这个达人补充备注」「我们库里有多少网红」。Use whenever the user asks about 网红 / 达人 / KOL / creators the company already saved, owns or contacted, even when Scrumball is not named."
 compatibility: Requires the Scrumball MCP server (see scrumball-connect) and resource:read; changes require resource:write.
 ---
 

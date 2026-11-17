@@ -1,6 +1,6 @@
 ---
 name: scrumball-approvals
-description: "Review promotion-campaign approvals on Scrumball, the influencer marketing platform (网红营销平台) — budget, sample, content and release applications; pending work, submitted forms, decisions, approvers and workflow requirements. Use for \"what needs my approval\", \"where is my application stuck\", \"why was it rejected\", \"who approves this budget\", \"what must I prepare\". 例如「今天有哪些待我审批」「我的申请卡在谁那里」「这张单为什么被驳回」「发起寄样审批要准备什么」。Read-only: submitting, withdrawing, approving and rejecting happen on the Scrumball website."
+description: "Review promotion-campaign approvals on Scrumball, the influencer marketing platform (网红营销平台) — budget, sample, content and release applications; pending work, submitted forms, decisions, approvers and workflow requirements. Use for \"what needs my approval\", \"where is my application stuck\", \"why was it rejected\", \"who approves this budget\", \"what must I prepare\". 例如「今天有哪些待我审批」「我的申请卡在谁那里」「这张单为什么被驳回」「发起寄样审批要准备什么」「这个网红的合作预算批了没」。Use for approvals tied to 网红 / 达人 / KOL / creator cooperation, even when Scrumball is not named. Read-only: submitting, withdrawing, approving and rejecting happen on the Scrumball website."
 compatibility: Requires the Scrumball MCP server (see scrumball-connect) and approval:read permission.
 ---
 
