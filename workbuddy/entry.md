@@ -23,7 +23,7 @@ Scrumball is an influencer marketing platform. With the Scrumball connector, you
 1. **If Scrumball tools are already available** (for example `search_creators`, `get_quota_status`, `outreach_*`, `tracking_*`, `resource_*`, `campaign_*` or `approval_*` tools): this skill has nothing more to add. Follow the skills that came with the Scrumball connector and answer the user's request.
 2. **If no Scrumball tools are available**: tell the user that Scrumball works through its connector, then ask them to open WorkBuddy's connector marketplace (连接器市场), search for **Scrumball**, install it and connect it. A browser page opens; they sign in with their Scrumball account. No API key is needed.
 3. Before they sign in, tell them two things:
-   - the sign-in page lists permissions as checkboxes; **"Spend your unlock credits to reveal creator emails / 代你消耗解锁额度获取网红邮箱"** lets the AI spend paid, non-refundable credits, and they can untick it;
+   - the sign-in page lists permissions as checkboxes; **"Spend your credits to unlock creator emails and audience insights / 代你消耗额度解锁网红邮箱与受众分析"** and **"Create performance and post tracking for you / 代你新建成效追踪与贴文追踪"** let the AI spend paid, non-refundable credits, and **"Reply to and send outreach emails for you / 代你回复和发送建联邮件"** lets it reply to creators (each email confirmed on Scrumball by default); they can untick any of them;
    - tool calls use Scrumball call credits (a search uses 3, viewing a creator or a conversation uses 1); each tool's description states its cost.
 4. After they connect, continue with their original request.
 

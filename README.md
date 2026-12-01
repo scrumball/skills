@@ -11,7 +11,7 @@ You sign in with your Scrumball account in the browser. No API key.
 - A Scrumball account: the company main account or a member account. The agent sees what that account sees: the main account sees the whole company, a member account sees its own data. Usage statistics need an active membership; the member list and rankings need the main account.
 - Every tool call the agent makes uses Scrumball call credits: a search uses 3, viewing a creator or a conversation uses 1, and repeating the same search within a few minutes is free.
 - Unlocking a creator's email uses an unlock credit and cannot be refunded. With the skills installed, the agent tells you how many credits it will use and waits for your OK.
-- On the sign-in page you choose what the agent may do. To keep unlocking to yourself, untick **"Spend your unlock credits to reveal creator emails"**. To change your choice later, sign in again; if the change does not show, ask the agent to "fix my Scrumball connection".
+- On the sign-in page you choose what the agent may do. To keep spending and sending to yourself, untick **"Spend your credits to unlock creator emails and audience insights"**, **"Create performance and post tracking for you"** or **"Reply to and send outreach emails for you"**. Replies are confirmed by you on Scrumball before they go out, unless you switch on auto-send on that page. To change your choice later, sign in again; if the change does not show, ask the agent to "fix my Scrumball connection".
 
 ## Install
 

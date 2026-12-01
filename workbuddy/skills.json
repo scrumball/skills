@@ -11,14 +11,14 @@
     "scrumball-creators": {
       "display_name": "Scrumball 找网红",
       "display_name_en": "Scrumball Creators",
-      "description_zh": "按领域、国家、粉丝量搜索 YouTube / Instagram / TikTok 网红，查看数据、近期作品与已解锁的受众画像，存入收藏夹，经同意后解锁联系邮箱。",
-      "description_en": "Search YouTube, Instagram and TikTok creators, review stats, recent posts and unlocked audience insights, save to collections and, with your OK, unlock contact emails."
+      "description_zh": "按领域、国家、粉丝量或名字搜索 YouTube / Instagram / TikTok 网红，查看与刷新数据、近期作品与受众画像，存入收藏夹，经同意后解锁联系邮箱与受众分析（可整个收藏夹批量）。",
+      "description_en": "Search YouTube, Instagram and TikTok creators by niche, country, followers or name, review and refresh stats, recent posts and audience insights, save to collections and, with your OK, unlock contact emails and audience insights (whole collections too)."
     },
     "scrumball-outreach": {
       "display_name": "Scrumball 建联与回信",
       "display_name_en": "Scrumball Outreach",
-      "description_zh": "查看建联任务、建联数据看板和与网红的往来邮件，找出待回复、已报价和久未跟进的会话。只读。",
-      "description_en": "Read outreach tasks, the outreach dashboard and email threads with creators; find replies to handle, quotes and stalled threads. Read-only."
+      "description_zh": "查看建联任务、建联数据看板和与网红的往来邮件，找出待回复、已报价和久未跟进的会话，起草并回复网红来信（默认每封在 Scrumball 确认后发出）。",
+      "description_en": "Read outreach tasks, the outreach dashboard and email threads with creators; find replies to handle, quotes and stalled threads, and draft and send replies (each confirmed on Scrumball by default)."
     },
     "scrumball-stats": {
       "display_name": "Scrumball 使用统计",
@@ -29,8 +29,8 @@
     "scrumball-tracking": {
       "display_name": "Scrumball 成效追踪",
       "display_name_en": "Scrumball Tracking",
-      "description_zh": "查看推广成效报告与贴文发布追踪。",
-      "description_en": "Review campaign performance reports and post tracking."
+      "description_zh": "查看推广成效报告与贴文发布追踪，经同意后为贴文或网红新建追踪。",
+      "description_en": "Review campaign performance reports and post tracking, and with your OK start tracking for posts or creators."
     },
     "scrumball-resources": {
       "display_name": "Scrumball 资源管理",

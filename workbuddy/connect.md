@@ -34,16 +34,18 @@ The user logs in with their Scrumball account (the same one as on the website; c
 |---|---|
 | View your account info / 读取你的账号基本信息 | read the account email, company and membership |
 | Use creator search and collections / 使用网红搜索与收藏功能 | search creators, view profiles and posts, view audience insights of creators you unlocked, manage collections |
-| Spend your unlock credits to reveal creator emails / 代你消耗解锁额度获取网红邮箱 | unlock creator emails — **spends paid credits, non-refundable** |
+| Spend your credits to unlock creator emails and audience insights / 代你消耗额度解锁网红邮箱与受众分析 | unlock creator emails and audience insights — **spends paid credits, non-refundable** |
 | View per-member usage and spending / 查看团队成员的使用与消费明细 | see each team member's activity, spending and ranking |
 | View outreach campaigns and email threads / 查看建联任务与往来邮件 | read outreach tasks, the dashboard and email threads with creators |
+| Reply to and send outreach emails for you / 代你回复和发送建联邮件 | reply to creators' emails; by default the user confirms each email on Scrumball (needs an active membership) |
 | View performance and post tracking data / 查看成效追踪与贴文追踪数据 | read tracked post results and publishing watches |
+| Create performance and post tracking for you (uses tracking credits) / 代你新建成效追踪与贴文追踪（消耗追踪额度） | start tracking — **spends tracking credits, non-refundable** |
 | View resource management (CRM) / 查看资源管理（CRM） | read the company resource library |
 | Edit resource management (CRM) / 编辑资源管理（CRM） | add or change company resource records, including statuses that can affect block lists |
 | View campaigns / 查看推广活动 | read promotion activities and creator collaborations |
 | View approvals / 查看审批 | read promotion approval applications and flows |
 
-Point out the credit-spending permission before the user approves; untick it to keep the AI from spending unlock credits. Only approved permissions are usable — tools for the others do not appear.
+Point out the credit-spending and email-sending permissions before the user approves; untick them to keep the AI from spending credits or sending email. Only approved permissions are usable — tools for the others do not appear.
 
 You cannot click for the user; tell them exactly where to go.
 
