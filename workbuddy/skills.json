@@ -17,8 +17,8 @@
     "scrumball-outreach": {
       "display_name": "Scrumball 建联与回信",
       "display_name_en": "Scrumball Outreach",
-      "description_zh": "查看建联任务、建联数据看板和与网红的往来邮件，找出待回复、已报价和久未跟进的会话，起草并回复网红来信（默认每封在 Scrumball 确认后发出）。",
-      "description_en": "Read outreach tasks, the outreach dashboard and email threads with creators; find replies to handle, quotes and stalled threads, and draft and send replies (each confirmed on Scrumball by default)."
+      "description_zh": "查看建联任务、建联数据看板和与网红的往来邮件，找出待回复、已报价和久未跟进的会话，起草并回复网红来信或再跟进一封（默认每封在 Scrumball 确认后发出）。",
+      "description_en": "Read outreach tasks, the outreach dashboard and email threads with creators; find replies to handle, quotes and stalled threads, and draft and send replies or follow-ups (each confirmed on Scrumball by default)."
     },
     "scrumball-stats": {
       "display_name": "Scrumball 使用统计",
