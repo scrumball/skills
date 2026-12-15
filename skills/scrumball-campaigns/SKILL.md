@@ -14,7 +14,11 @@ Campaigns manage cooperation with selected resources. An outreach task manages e
 
 ## Whose data you see
 
-Activities and collaboration records are visible company-wide, including to member accounts. `campaign_list(scope=mine)` narrows to activities the current user created or manages; `campaign_collabs_list(owner=mine)` narrows to collaborations they own. These are different scopes.
+Activity visibility follows the promotion page on the website. The company main account sees every activity. A member account sees activities it created or manages, plus activities a colleague shared with it through an activity tab on the website. `meta.operator_scope` states the scope of each result. `campaign_list(scope=mine)` narrows further to activities the current user created or manages; `campaign_collabs_list(owner=mine)` narrows to collaborations they own. These are different scopes.
+
+An activity listed under `not_visible` in `campaign_get` exists but is not shared with this account: name its manager and suggest asking them to share the activity tab on Scrumball.
+
+Looking up a creator with `campaign_collabs_list(resource_ids)` and no `campaign_ids`, or a collaboration with `campaign_collab_get`, covers the whole company, so cooperation in colleagues' activities still shows. A record whose activity this account cannot see has empty `next_actions`; point the user to its owner instead of suggesting steps.
 
 Payment details follow wallet visibility: the main account sees company orders, while a member sees orders they initiated or confirmed for payment. Performance data follows tracking visibility, which can be narrower than the campaign roster. A member's visible payments or tracked posts may therefore cover only part of an activity.
 
