@@ -1,6 +1,6 @@
 ---
 name: scrumball-approvals
-description: "Review promotion-campaign approvals on Scrumball, the influencer marketing platform (网红营销平台) — budget, sample, content and release applications; pending work, submitted forms, decisions, approvers and workflow requirements. Use for \"what needs my approval\", \"where is my application stuck\", \"why was it rejected\", \"who approves this budget\", \"what must I prepare\". 例如「今天有哪些待我审批」「我的申请卡在谁那里」「这张单为什么被驳回」「发起寄样审批要准备什么」「这个网红的合作预算批了没」。Use for approvals tied to 网红 / 达人 / KOL / creator cooperation, even when Scrumball is not named. Read-only: submitting, withdrawing, approving and rejecting happen on the Scrumball website."
+description: "Review promotion-campaign approvals on Scrumball, the influencer marketing platform (网红营销平台) — budget, sample, content and release applications; pending work, submitted forms, decisions, approvers and workflow requirements. Use for \"what needs my approval\", \"where is my application stuck\", \"why was it rejected\", \"who approves this budget\", \"what must I prepare\". 例如「我最近发起的三个预算审批」「全公司最近的审批」「今天有哪些待我审批」「我的申请卡在谁那里」「这张单为什么被驳回」「发起寄样审批要准备什么」「这个网红的合作预算批了没」。Use for approvals tied to 网红 / 达人 / KOL / creator cooperation, even when Scrumball is not named. Read-only: submitting, withdrawing, approving and rejecting happen on the Scrumball website."
 compatibility: Requires the Scrumball MCP server (see scrumball-connect) and approval:read permission.
 ---
 
@@ -8,19 +8,26 @@ compatibility: Requires the Scrumball MCP server (see scrumball-connect) and app
 
 Requires the Scrumball tools (`approval_list`, `approval_get` and the approval configuration tools below). If they are missing, follow the `scrumball-connect` skill first.
 
-Every tool result has `meta.notices`. When it is not empty, tell the user what it says before interpreting results.
+Check `meta.notices` before interpreting results. When the requested scope matches the result, convey it naturally in the summary, such as “the three requests you submitted most recently”. Omit separate reminders about account roles and whose submissions were excluded. Explain limitations that affect the answer, such as restricted visibility, missing data or truncated groups.
 
 This domain covers campaign **budget, sample, content and release** approvals. Wallet payment approvals are a different process; use `scrumball-campaigns` for available collaboration payment context and direct payment approval actions to the website.
 
 ## Whose data you see
 
-| View | Meaning |
-|---|---|
-| `todo` | Applications currently waiting for the signed-in person to approve, including when signed in with the main account |
-| `done` | Applications the signed-in person personally approved or rejected; another approver acting first on an either-person step does not count |
-| `mine` | Applications within the account's applicant scope: normally company-wide for the main account and the member's own submissions for a member account |
+Check the connected tool schema before using the table or examples below. If the schema lacks `applicant_scope`, omit the parameter. For a personal query use legacy `mine` only when the account's scope is confirmed to be personal. Otherwise explain that this server cannot isolate personal submissions and leave the personal count unknown.
 
-Use the scope returned by the tool. A main account's company-wide `mine` is not a list of applications it personally submitted. Detail access requires the application to be in that applicant scope or the current person to be an approver on one of its steps. Withdrawn applications are absent from the lists; absence does not prove an application never existed.
+| User intent | `approval_list` arguments |
+|---|---|
+| Waiting for me to approve · 待我审批 | `view=todo` |
+| I personally approved or rejected · 我已审批 | `view=done` |
+| I submitted · 我发起的、我的申请 | `view=mine, applicant_scope=self`, including for main accounts |
+| Company or all visible submissions · 全公司发起的、全部可见申请 | `view=mine, applicant_scope=all` |
+
+`mine` follows the website's “我的审批” view. Omitting `applicant_scope` gives the same visibility as `all`. This usually covers the company for a main account with member accounts enabled, and only personal submissions for a member. Describe the actual coverage. Say “company-wide” only when confirmed. Both `todo` and `done` are personal even for main accounts. Omit `applicant_scope` on both. When another approver acts first on an either-person step, that decision is absent from your `done` queue.
+
+Keep the same applicant scope on every page and when grouping. Use the filtered `total`. In grouped results, report a positive `without_current_approver` separately as open applications with no current approver. Never fetch a larger company list and filter by display name.
+
+Detail access requires the application to be in that applicant scope or the current person to be an approver on one of its steps. Withdrawn applications are absent from the lists; absence does not prove an application never existed.
 
 ## Tools at a glance
 
@@ -37,6 +44,8 @@ Each call uses 1 call credit. Start with the relevant list, then batch selected 
 
 Identifiers: `approval_list.apply_id` → `approval_get(ids)`; `approval_get.collabs[].collab_id` → `campaign_collab_get(ids)`. `campaign_id`, `collab_id`, `resource_id` and `apply_id` identify different objects.
 
+When referring to an application in a reply, copy its full `no` from the list or detail, including the date prefix. Keep `apply_id` for tool calls. If `no` is missing, identify the application by campaign and submission time.
+
 ## Scenarios
 
 ### "What needs my approval today?"
@@ -46,15 +55,21 @@ Identifiers: `approval_list.apply_id` → `approval_get(ids)`; `approval_get.col
 3. Present a queue: application number, approval kind, activity, creator names and total creator count, applicant, status, current approvers and submitted date. Put older submissions first when useful, without inventing an SLA or deadline.
 4. Summarize the decision the user needs to make and the relevant form values. Direct them to Scrumball's approval center to approve or reject. Reading an application does not act on it.
 
+### "Show the last three budget approvals I submitted" · 我最近发起的三个预算审批
+
+Call `approval_list(view=mine, applicant_scope=self, kinds=["budget"], page_size=3)` once. Show up to three rows in the returned order. For the company's latest three, change only the scope to `applicant_scope=all`. Apply the same rules for sample, content and release approvals.
+
+Lead with one sentence about the progress of the displayed requests, then show the list once. Use “awaiting approval” for recently submitted requests. Let the list show dates and totals.
+
 ### "Where are my submitted applications / what did I approve?"
 
-1. Use `view=mine` for submissions in the account's applicant scope and `view=done` for the person's decisions. The `status` filter describes the application's overall state: use it for requests such as "my rejected applications", not to determine the person's own decision. A person may have approved one step while the application is still in review or was later rejected by someone else.
+1. For “我的申请卡在谁那里”, call `approval_list(view=mine, applicant_scope=self, status=["pending","in_review"], group_by=current_approver)`. To show individual applications, repeat the same filters without `group_by`. Use `total` for the number of distinct applications because a single application can appear under multiple approvers. For “my rejected applications” use `view=mine, applicant_scope=self, status=["rejected"]`. For decisions I made, use `view=done`. The application's overall status can change after a personal decision.
 2. State whose applications are included. For each, show number, activity, status, current approvers and submitted date; inspect selected details for comments and decision times.
 3. `created_from` / `created_to` filter application creation dates, with the end date included. They do not filter approval dates. For "what did I approve this week", page through `view=done` without an overall approved-status or creation-date filter, then inspect selected details for the current person's `status=approved` and decision timestamp on reached `flow` steps. State the exact period and coverage reviewed; do not claim a complete weekly count from a partial scan.
 
 ### "Why was this rejected / who is holding up this campaign?"
 
-1. Find a specific application with its number in `keyword`, or resolve the activity through `scrumball-campaigns` and pass `campaign_id` to `approval_list`. Choose the appropriate view; an activity filter does not expand approval visibility. For company-wide outstanding applications, the main account can use `view=mine` with pending statuses; `todo` remains the main account's personal queue.
+1. Find a specific application with its number in `keyword`, or resolve the activity through `scrumball-campaigns` and pass `campaign_id` to `approval_list`. Choose the appropriate view; an activity filter does not expand approval visibility. For outstanding applications across the company, use `view=mine, applicant_scope=all, status=["pending","in_review"]` and state any visibility limit. For a breakdown by approver, add `group_by=current_approver` to those company filters.
 2. `approval_get` for the relevant IDs. Read the exact rejection reason, decision time and the submitted values it concerns. If the reason is empty, say it was not recorded rather than guessing.
 3. Use `current_approvers` and `flow` to explain the current step. `reached=true` describes recorded workflow steps; `reached=false` is a projection from configuration. Future projected approvers are not yet overdue. `skipped` on an either-person step does not mean rejection. A named system node (`operator_id=0` or `system_name`) represents an external system step, not a person who has failed to approve; report the system and its recorded state.
 4. If the user also wants the cooperation next step, follow the returned `collab_id` through `scrumball-campaigns`. After an approved release, `collab_id` and stage may be null because the collaboration was removed; do not report that as a lookup failure.
